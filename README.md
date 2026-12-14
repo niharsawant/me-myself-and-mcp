@@ -14,6 +14,30 @@ npm start
 
 Open `http://localhost:3000/profile.md` for the fictional Alex Morgan profile. Connect an MCP client to `http://localhost:3000/mcp` using Streamable HTTP. Use `npm run dev` for Node.js watch mode. Restart the process after editing data files.
 
+## Try the API in Postman
+
+1. Follow [Run locally](#run-locally) and leave the server running.
+2. In the Postman desktop app, select **Import** and choose [postman/profile.postman_collection.json](postman/profile.postman_collection.json).
+3. Open **Me, Myself and MCP → Public HTTP → GET /health** and select **Send**. Expect HTTP 200 and `{"status":"ok"}`.
+4. Open **MCP tools → search_experience** and select **Send**. The example searches for `field mapping`. Look for matching jobs in `result.structuredContent.results`.
+
+You can send requests in any order. To see the available tools and their input schemas, send **MCP discovery → List tools**.
+
+### Customize requests
+
+Open the collection’s **Variables** tab to change these defaults. No separate Postman environment is required.
+
+| Variable | Default | What to enter |
+| --- | --- | --- |
+| `baseUrl` | `http://127.0.0.1:3000` | Server URL without a trailing slash or `/mcp`. |
+| `company` | `northstar` | A `companyId` from `get_experience` for the `get_company_experience` request. |
+| `caseStudyId` | `field-mapping-case` | An `id` from `get_case_studies` for the `get_case_study` request. |
+| `query` | `field mapping` | Search terms for `search_experience`. All words must match. |
+
+### Run all 24 requests
+
+Select **Run** on the collection and set a **100 ms** delay between requests to stay within the default limit of 20 requests per second. The collection checks for HTTP 200 on every request and a successful MCP result on every tool or discovery request. If a lookup fails after you replace the example data, check `company` and `caseStudyId` against your profile.
+
 ## Public data
 
 The setup command copies the 13 fictional example files from [examples/data](examples/data) to the Git-ignored `data/` directory. Existing files are skipped and reported. The running server loads its profile from `data/` at startup.
