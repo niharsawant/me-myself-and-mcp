@@ -1,0 +1,86 @@
+{
+  "schemaVersion": 1,
+  "lastUpdated": "2026-06-30",
+  "fictional": true,
+  "data": [
+    {
+      "id": "field-mapping-outcomes",
+      "companyId": "northstar",
+      "title": "Guided Field Mapping outcomes",
+      "description": "Median setup time fell from 120 to 45 minutes and activation reached 74%.",
+      "skillIds": [
+        "product-strategy",
+        "enterprise-integrations",
+        "applied-ai"
+      ],
+      "caseStudyIds": [
+        "field-mapping-case"
+      ],
+      "metrics": [
+        {
+          "name": "Median setup duration",
+          "value": 45,
+          "unit": "minutes",
+          "period": "First two quarters after launch",
+          "baseline": 120
+        },
+        {
+          "name": "Connector activation",
+          "value": 74,
+          "unit": "%",
+          "period": "First two quarters after launch",
+          "baseline": 51
+        },
+        {
+          "name": "Connector annual recurring revenue growth",
+          "value": 22,
+          "unit": "%",
+          "period": "First two quarters after launch"
+        }
+      ],
+      "evidenceUrls": [
+        "https://northstar.example/results/field-mapping"
+      ]
+    },
+    {
+      "id": "retention-workspace-outcomes",
+      "companyId": "cedarline",
+      "title": "Retention Workspace outcomes",
+      "description": "Monthly adoption reached 68% and workspace NPS increased from 26 to 44.",
+      "skillIds": [
+        "product-strategy",
+        "analytics",
+        "customer-discovery"
+      ],
+      "caseStudyIds": [
+        "retention-workspace-case"
+      ],
+      "metrics": [
+        {
+          "name": "Monthly adoption",
+          "value": 68,
+          "unit": "%",
+          "period": "First two quarters after launch",
+          "baseline": 32
+        },
+        {
+          "name": "Workspace NPS",
+          "value": 44,
+          "unit": "points",
+          "period": "First two quarters after launch",
+          "baseline": 26
+        },
+        {
+          "name": "Weekly reporting effort",
+          "value": 2,
+          "unit": "hours",
+          "period": "First two quarters after launch",
+          "baseline": 6
+        }
+      ],
+      "evidenceUrls": [
+        "https://cedarline.example/results/retention-workspace"
+      ]
+    }
+  ]
+}

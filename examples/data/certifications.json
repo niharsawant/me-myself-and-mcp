@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "lastUpdated": "2026-06-30",
+  "fictional": true,
+  "data": [
+    {
+      "id": "integration-practitioner",
+      "name": "Enterprise Integration Practitioner",
+      "issuer": "Maple Systems Guild",
+      "issued": "2024-05-14",
+      "expires": "2027-05-14",
+      "url": "https://maple-guild.example/credentials/integration-practitioner"
+    }
+  ]
+}

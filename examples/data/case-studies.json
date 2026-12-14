@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "lastUpdated": "2026-06-30",
+  "fictional": true,
+  "data": [
+    {
+      "id": "field-mapping-case",
+      "companyId": "northstar",
+      "title": "Reducing CRM integration setup time",
+      "summary": "Proposed source-to-target mappings with admin review and audit history.",
+      "problem": "Admins mapped hundreds of source fields by hand during onboarding.",
+      "approach": "Piloted suggested mappings with human approval and instrumented time to first successful sync.",
+      "outcome": "Median setup time fell from 120 to 45 minutes and activation reached 74%.",
+      "projectId": "field-mapping",
+      "skillIds": [
+        "product-strategy",
+        "enterprise-integrations",
+        "applied-ai"
+      ],
+      "achievementIds": [
+        "field-mapping-outcomes"
+      ],
+      "url": "https://alex.example.com/case-studies/field-mapping",
+      "evidenceUrls": [
+        "https://northstar.example/results/field-mapping"
+      ]
+    },
+    {
+      "id": "retention-workspace-case",
+      "companyId": "cedarline",
+      "title": "Making retention reporting self-service",
+      "summary": "Self-service dashboard for renewal cohorts and account health.",
+      "problem": "Customer success managers waited for analysts to build renewal cohort reports.",
+      "approach": "Released a guided cohort builder and tracked monthly usage and satisfaction.",
+      "outcome": "Monthly adoption reached 68% and workspace NPS increased from 26 to 44.",
+      "projectId": "retention-workspace",
+      "skillIds": [
+        "product-strategy",
+        "analytics",
+        "customer-discovery"
+      ],
+      "achievementIds": [
+        "retention-workspace-outcomes"
+      ],
+      "url": "https://alex.example.com/case-studies/retention-workspace",
+      "evidenceUrls": [
+        "https://cedarline.example/results/retention-workspace"
+      ]
+    }
+  ]
+}

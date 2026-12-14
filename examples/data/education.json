@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "lastUpdated": "2026-06-30",
+  "fictional": true,
+  "data": [
+    {
+      "id": "bsc-information-systems",
+      "institution": "Lakeshore Institute of Technology",
+      "qualification": "Bachelor of Science",
+      "field": "Information Systems",
+      "startDate": "2014-09",
+      "endDate": "2018-06",
+      "url": "https://lakeshore.example/programs/information-systems"
+    }
+  ]
+}

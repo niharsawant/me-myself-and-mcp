@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "lastUpdated": "2026-06-30",
+  "fictional": true,
+  "data": [
+    {
+      "id": "field-mapping",
+      "companyId": "northstar",
+      "name": "Guided Field Mapping",
+      "summary": "Proposed source-to-target mappings with admin review and audit history.",
+      "skillIds": [
+        "product-strategy",
+        "enterprise-integrations",
+        "applied-ai"
+      ],
+      "evidenceUrls": [
+        "https://northstar.example/products/field-mapping"
+      ]
+    },
+    {
+      "id": "retention-workspace",
+      "companyId": "cedarline",
+      "name": "Retention Workspace",
+      "summary": "Self-service dashboard for renewal cohorts and account health.",
+      "skillIds": [
+        "product-strategy",
+        "analytics",
+        "customer-discovery"
+      ],
+      "evidenceUrls": [
+        "https://cedarline.example/products/retention-workspace"
+      ]
+    }
+  ]
+}

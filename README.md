@@ -1,42 +1,95 @@
 # Me, Myself & Nihar
 
-A human. A résumé. An MCP server.
+A self-hosted, read-only MCP server for a single public professional profile. It serves 17 MCP tools and five public HTTP endpoints from the same validated JSON files.
 
-A personal, read-only Model Context Protocol (MCP) server
-that makes my professional profile accessible to AI
-assistants, recruiters and AI agents.
+## Run locally
 
-## About
+Use a current patched release of Node.js 24 or 26 LTS. The package minimums also cover the bundled MCP Inspector.
 
-This project explores how MCP can make professional
-information machine-readable and enable AI-powered
-recruitment workflows, including potential integrations
-with Applicant Tracking Systems (ATS).
+```sh
+npm install
+npm run setup:data
+npm start
+```
 
-The server will provide access to my professional bio,
-résumé, work experience, skills, achievements, case
-studies and career preferences.
+Open `http://localhost:3000/profile.md` for the fictional Alex Morgan profile. Connect an MCP client to `http://localhost:3000/mcp` using Streamable HTTP. Use `npm run dev` for Node.js watch mode. Restart the process after editing data files.
 
-## Tech Stack
+## Public data
 
-- Node.js and JavaScript (ES Modules)
-- Model Context Protocol (MCP)
-- Streamable HTTP
-- JSON-based data storage
+The setup command copies the 13 fictional example files from [examples/data](examples/data) to the Git-ignored `data/` directory. Existing files are skipped and reported. The running server loads its profile from `data/` at startup.
 
-## Design Principles
+Each document has `schemaVersion` (currently `1`), `lastUpdated` (an ISO date), `fictional` (a boolean), and `data`. [The schemas](src/schemas.js) list the public fields and validation rules. The [example documents](examples/data) show how to connect companies, experience, projects, achievements, skills and case studies through IDs. Employment dates use `YYYY-MM`. Use `null` for the end month of an ongoing role.
 
-- Read-only access
-- Lightweight and self-hosted
-- No database or LLM dependencies
-- Rate limiting and resource protection
-- Single source of truth for professional information
+Startup checks file shape, IDs and relationships. Unknown fields are excluded from the public model, including nested records. Treat every accepted field as public, including text and evidence links. Review those fields and the linked material before making the server accessible. Production startup refuses any dataset containing a document marked `fictional: true`. Replace each example with reviewed public data and set its flag to `false` when it contains real content.
 
-## Project Status
+## HTTP endpoints
 
-Work in progress. Setup instructions, available tools
-and deployment documentation will be added as the
-project evolves.
+| Path | Use |
+| --- | --- |
+| `POST /mcp` | Connect with a Streamable HTTP client. The SDK handles modern discovery and legacy initialization. |
+| `GET /profile.json` | Complete public profile with stable IDs and data metadata. |
+| `GET /resume.json` | JSON Resume-compatible export. |
+| `GET /profile.md` | Human- and AI-readable profile. |
+| `GET /llms.txt` | Index with absolute links to the profile exports and MCP endpoint. |
+| `GET /health` | Lightweight health check. |
+
+Share the public JSON or Markdown URL with assistants that can retrieve web pages. MCP tool discovery and execution require a compatible connector. Modern requests use JSON responses. For legacy clients the SDK uses short-lived, per-request event streams. The server keeps no MCP sessions.
+
+### Tools
+
+| Tool | Arguments |
+| --- | --- |
+| `get_profile` | None |
+| `get_bio` | Optional `length` (`short` or `long`) |
+| `get_resume` | None |
+| `get_experience` | Optional `company`, `skill`, `domain`, `role` |
+| `get_company_experience` | Required `company` |
+| `get_achievements` | Optional `company`, `skill`, `domain`, `keyword` |
+| `get_skills` | Optional `category` (`technical`, `product`, `domain`) and `keyword` |
+| `search_experience` | Required `query` and optional `company`, `skill`, `domain`, `role` |
+| `get_case_studies` | Optional `company`, `skill`, `domain`, `keyword` |
+| `get_case_study` | Required `id` |
+| `get_education` | None |
+| `get_certifications` | None |
+| `get_patents` | None |
+| `get_testimonials` | Optional `company` |
+| `get_job_preferences` | None |
+| `get_contact` | None |
+| `get_full_profile` | None |
+
+Company and skill filters match an exact ID or name, case-insensitively. Role and domain filters accept partial matches. Search requires every query word to appear somewhere in the indexed public experience and related records. It returns newest jobs first and reports the total before truncation.
+
+## Configuration
+
+Copy [.env.example](.env.example) to `.env` to customize the server. Environment variables override the file.
+
+| Setting | Default or behavior |
+| --- | --- |
+| `NODE_ENV`, `HOST`, `PORT` | `development`, `127.0.0.1`, `3000` |
+| `PUBLIC_BASE_URL` | `http://localhost:3000`. Set to the external HTTP(S) origin, including any nonstandard port. |
+| `ALLOWED_ORIGINS` | Optional comma-separated origins. MCP accepts a supplied Origin only if it matches this list or the public base origin. |
+| `RATE_LIMIT_WINDOW_MS`, `RATE_LIMIT_MAX_REQUESTS` | 60,000 ms and 120 requests per IP per window |
+| `GLOBAL_RATE_LIMIT_PER_SECOND` | 20 requests per second per process |
+| `MAX_CONCURRENT_REQUESTS` | 20 active requests per process |
+| `MAX_REQUEST_BODY_SIZE`, `REQUEST_TIMEOUT_MS` | 32 KiB and a 5-second application deadline |
+| `MAX_SEARCH_RESULTS` | 20 |
+| `TRUST_PROXY` | `false`. Behind a trusted proxy, set only the proxy IP addresses or CIDRs. |
+| `LOG_LEVEL` | `info`. Logs are structured JSON and omit request bodies and sensitive headers. |
+
+The MCP Host allowlist uses hostnames from the configured origins and includes loopback names when the server binds to loopback. A proxy should preserve the public Host or use an allowed hostname. Public exports cache for five minutes. MCP responses use `Cache-Control: no-store`.
+
+Rate limits are shared by requests from the same IP or IPv6 subnet. AI-platform clients may share an egress IP, so tune limits using observed traffic. Rate-limited requests get HTTP 429 and concurrency rejections get HTTP 503. Both include `Retry-After`. In-memory counters apply separately to each process. The local load check exercises admission controls and reports latency, CPU and RSS changes for the combined client and server process. Measure capacity in the actual hosting environment.
+
+## Verify
+
+```sh
+npm test
+npm run test:load
+npm run inspect -- --cli http://localhost:3000/mcp --protocol-era modern --method tools/list --strict
+npm run inspect -- --cli http://localhost:3000/mcp --protocol-era legacy --method tools/call --tool-name search_experience --tool-arg query="field mapping"
+```
+
+The automated tests and load harness use fictional data and isolated fixtures. Start the local app with the fictional profile before running the Inspector commands above.
 
 ## Author
 
