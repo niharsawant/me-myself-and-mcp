@@ -38,6 +38,28 @@ Open the collection’s **Variables** tab to change these defaults. No separate 
 
 Select **Run** on the collection and set a **100 ms** delay between requests to stay within the default limit of 20 requests per second. The collection checks for HTTP 200 on every request and a successful MCP result on every tool or discovery request. If a lookup fails after you replace the example data, check `company` and `caseStudyId` against your profile.
 
+## Test MCP through ngrok
+
+Use an HTTPS tunnel to connect a remote MCP client such as ChatGPT to your local server. The tunnel makes **all routes publicly accessible without authentication**. Use fictional data and stop ngrok with Ctrl+C when finished.
+
+1. Complete [Run locally](#run-locally). [Install ngrok](https://ngrok.com/docs/getting-started/) and run `ngrok config add-authtoken YOUR_AUTHTOKEN` once with your account token.
+2. In a second terminal, run `ngrok http 3000` (use your configured `PORT`). Keep it running and copy the HTTPS forwarding URL.
+3. If you don't have a `.env` file, run `cp .env.example .env` in the project root. Add the forwarding origin to `ALLOWED_ORIGINS` in `.env`, replacing the example below with your URL. Omit the trailing slash and `/mcp`. Separate multiple origins with commas.
+
+   ```dotenv
+   ALLOWED_ORIGINS=https://your-domain.ngrok-free.dev
+   ```
+
+4. Restart the Node.js server with `npm start` to load the change. If the tunnel URL changes, replace the old origin and restart again.
+5. In your MCP client, select Streamable HTTP and enter `https://your-domain.ngrok-free.dev/mcp`. In [Postman](#try-the-api-in-postman), set `baseUrl` to `https://your-domain.ngrok-free.dev` without `/mcp`, then send **MCP discovery → List tools**. Expect HTTP 200 and 17 tools.
+
+### Troubleshoot a 403 from /mcp
+
+Loading `/profile.json` confirms the tunnel works. Only `/mcp` checks the request’s `Host` and, when present, `Origin`. If you see `Host or Origin is not allowed`, inspect the request at [ngrok’s local inspector](http://127.0.0.1:4040).
+
+- **Host** must match a hostname from `PUBLIC_BASE_URL` or `ALLOWED_ORIGINS`. You can keep the local `PUBLIC_BASE_URL` when testing through ngrok.
+- **Origin** must match an allowed origin exactly, including scheme and port. If a client sends a separate trusted HTTP(S) origin, add it to the comma-separated list. The server rejects non-HTTP(S) origins such as `vscode-webview://vscode-resource`. In that case, retry with the standalone Postman desktop app.
+
 ## Public data
 
 The setup command copies the 13 fictional example files from [examples/data](examples/data) to the Git-ignored `data/` directory. Existing files are skipped and reported. The running server loads its profile from `data/` at startup.
