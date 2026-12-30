@@ -5,12 +5,14 @@ A self-hosted, read-only MCP server for a single public professional profile. It
 ## Table of contents
 
 - [Run locally](#run-locally)
+- [Public data](#public-data)
+  - [Import a résumé PDF](#import-a-résumé-pdf)
+  - [Validate profile data](#validate-profile-data)
 - [Testing](#testing)
   - [Try the API in Postman](#try-the-api-in-postman)
   - [Test MCP through ngrok](#test-mcp-through-ngrok)
   - [MCP hosts](#mcp-hosts)
   - [Automated tests and MCP Inspector](#automated-tests-and-mcp-inspector)
-- [Public data](#public-data)
 - [HTTP endpoints](#http-endpoints)
   - [Tools](#tools)
 - [Configuration](#configuration)
@@ -27,6 +29,26 @@ npm start
 ```
 
 Open `http://localhost:3000/profile.md` for the fictional Alex Morgan profile. Connect an MCP client to `http://localhost:3000/mcp` using Streamable HTTP. Use `npm run dev` for Node.js watch mode. Restart the process after editing data files.
+
+## Public data
+
+At startup, the server reads 13 JSON files from the Git-ignored `data/` directory. Anyone who can reach the server can read the profile. Review every public field, including free text and linked evidence, before sharing it.
+
+For a fictional profile, `npm run setup:data` copies files from [examples/data](examples/data). It skips and reports existing files. To build your own profile, import a résumé below or edit the JSON files directly.
+
+### Import a résumé PDF
+
+Run `npm install` and skip `npm run setup:data`. If the server or a public tunnel is running, stop it before importing.
+
+1. Open this repository in a coding assistant that can read PDFs, edit files and run Node.js. Attach your résumé or provide its local path.
+2. Paste the [résumé import prompt](docs/resume-import.md#copy-this-prompt), supply a public résumé URL and specify which contact details you want to share. The prompt asks the assistant to back up existing data, populate all 13 JSON files in `data/` and validate them.
+3. Review the generated files and linked PDF for accuracy and private details before running `npm start`.
+
+### Validate profile data
+
+Each document has `schemaVersion` (currently `1`), `lastUpdated` (an ISO date), `fictional` (a boolean), and `data`. [The schemas](src/schemas.js) list the public fields and validation rules. The [example documents](examples/data) show how to connect companies, experience, projects, achievements, skills and case studies through IDs. Employment dates use `YYYY-MM`. Use `null` for the end month of an ongoing role.
+
+Startup checks file shape, IDs and relationships. Unknown fields are excluded from the public model, including nested records. Production startup refuses any dataset containing a document marked `fictional: true`. Replace each example with reviewed public data and set its flag to `false` when it contains real content.
 
 ## Testing
 
@@ -125,14 +147,6 @@ npm run inspect -- --cli http://localhost:3000/mcp --protocol-era legacy --metho
 ```
 
 The automated tests and load harness use fictional data and isolated fixtures. Start the local app with the fictional profile before running the Inspector commands above.
-
-## Public data
-
-The setup command copies the 13 fictional example files from [examples/data](examples/data) to the Git-ignored `data/` directory. Existing files are skipped and reported. The running server loads its profile from `data/` at startup.
-
-Each document has `schemaVersion` (currently `1`), `lastUpdated` (an ISO date), `fictional` (a boolean), and `data`. [The schemas](src/schemas.js) list the public fields and validation rules. The [example documents](examples/data) show how to connect companies, experience, projects, achievements, skills and case studies through IDs. Employment dates use `YYYY-MM`. Use `null` for the end month of an ongoing role.
-
-Startup checks file shape, IDs and relationships. Unknown fields are excluded from the public model, including nested records. Treat every accepted field as public, including text and evidence links. Review those fields and the linked material before making the server accessible. Production startup refuses any dataset containing a document marked `fictional: true`. Replace each example with reviewed public data and set its flag to `false` when it contains real content.
 
 ## HTTP endpoints
 
