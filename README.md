@@ -1,6 +1,20 @@
-# Me, Myself & Nihar
+# Me, Myself and MCP
 
 A self-hosted, read-only MCP server for a single public professional profile. It serves 17 MCP tools and five public HTTP endpoints from the same validated JSON files.
+
+## Table of contents
+
+- [Run locally](#run-locally)
+- [Testing](#testing)
+  - [Try the API in Postman](#try-the-api-in-postman)
+  - [Test MCP through ngrok](#test-mcp-through-ngrok)
+  - [MCP hosts](#mcp-hosts)
+  - [Automated tests and MCP Inspector](#automated-tests-and-mcp-inspector)
+- [Public data](#public-data)
+- [HTTP endpoints](#http-endpoints)
+  - [Tools](#tools)
+- [Configuration](#configuration)
+- [Author](#author)
 
 ## Run locally
 
@@ -14,7 +28,14 @@ npm start
 
 Open `http://localhost:3000/profile.md` for the fictional Alex Morgan profile. Connect an MCP client to `http://localhost:3000/mcp` using Streamable HTTP. Use `npm run dev` for Node.js watch mode. Restart the process after editing data files.
 
-## Try the API in Postman
+## Testing
+
+- Use [Postman](#try-the-api-in-postman) to test individual requests or run the full collection locally.
+- Use [ngrok](#test-mcp-through-ngrok) to give a remote client HTTPS access to the local server.
+- Test tool selection in [MCP hosts](#mcp-hosts) such as [ChatGPT](#chatgpt) and [Claude](#claude).
+- Run [automated tests and MCP Inspector](#automated-tests-and-mcp-inspector) from the command line.
+
+### Try the API in Postman
 
 1. Follow [Run locally](#run-locally) and leave the server running.
 2. In the Postman desktop app, select **Import** and choose [postman/profile.postman_collection.json](postman/profile.postman_collection.json).
@@ -23,7 +44,7 @@ Open `http://localhost:3000/profile.md` for the fictional Alex Morgan profile. C
 
 You can send requests in any order. To see the available tools and their input schemas, send **MCP discovery → List tools**.
 
-### Customize requests
+#### Customize requests
 
 Open the collection’s **Variables** tab to change these defaults. No separate Postman environment is required.
 
@@ -34,11 +55,11 @@ Open the collection’s **Variables** tab to change these defaults. No separate 
 | `caseStudyId` | `field-mapping-case` | An `id` from `get_case_studies` for the `get_case_study` request. |
 | `query` | `field mapping` | Search terms for `search_experience`. All words must match. |
 
-### Run all 24 requests
+#### Run all 24 requests
 
 Select **Run** on the collection and set a **100 ms** delay between requests to stay within the default limit of 20 requests per second. The collection checks for HTTP 200 on every request and a successful MCP result on every tool or discovery request. If a lookup fails after you replace the example data, check `company` and `caseStudyId` against your profile.
 
-## Test MCP through ngrok
+### Test MCP through ngrok
 
 Use an HTTPS tunnel to connect a remote MCP client such as ChatGPT to your local server. The tunnel makes **all routes publicly accessible without authentication**. Use fictional data and stop ngrok with Ctrl+C when finished.
 
@@ -53,12 +74,57 @@ Use an HTTPS tunnel to connect a remote MCP client such as ChatGPT to your local
 4. Restart the Node.js server with `npm start` to load the change. If the tunnel URL changes, replace the old origin and restart again.
 5. In your MCP client, select Streamable HTTP and enter `https://your-domain.ngrok-free.dev/mcp`. In [Postman](#try-the-api-in-postman), set `baseUrl` to `https://your-domain.ngrok-free.dev` without `/mcp`, then send **MCP discovery → List tools**. Expect HTTP 200 and 17 tools.
 
-### Troubleshoot a 403 from /mcp
+#### Troubleshoot a 403 from /mcp
 
 Loading `/profile.json` confirms the tunnel works. Only `/mcp` checks the request’s `Host` and, when present, `Origin`. If you see `Host or Origin is not allowed`, inspect the request at [ngrok’s local inspector](http://127.0.0.1:4040).
 
 - **Host** must match a hostname from `PUBLIC_BASE_URL` or `ALLOWED_ORIGINS`. You can keep the local `PUBLIC_BASE_URL` when testing through ngrok.
 - **Origin** must match an allowed origin exactly, including scheme and port. If a client sends a separate trusted HTTP(S) origin, add it to the comma-separated list. The server rejects non-HTTP(S) origins such as `vscode-webview://vscode-resource`. In that case, retry with the standalone Postman desktop app.
+
+### MCP hosts
+
+Follow [Test MCP through ngrok](#test-mcp-through-ngrok) and keep both the server and tunnel running. Use the full HTTPS endpoint, such as `https://your-domain.ngrok-free.dev/mcp`, for either host. These cloud connections cannot reach your Mac through `localhost`. Your workspace may restrict custom connections.
+
+#### ChatGPT
+
+1. In ChatGPT on the web, open **Plugins → + → Add custom MCP server**.
+2. Name it **Me, Myself and MCP** and describe it as a read-only professional profile. Under **Connection**, enter the HTTPS endpoint and choose no authentication.
+3. Review the warning, select **Create as a plugin**, and check that ChatGPT discovered 17 tools.
+4. Install the plugin. In a new chat, type `@` and select **Me, Myself and MCP** before sending a test prompt.
+
+See [OpenAI’s connection guide](https://developers.openai.com/plugins/deploy/connect-chatgpt) for troubleshooting and the private Secure MCP Tunnel option.
+
+#### Claude
+
+1. Open **Connectors → Add → Custom → Web** in Claude.
+2. Name the connector **Me, Myself and MCP**, paste the HTTPS endpoint, and select **Continue**.
+3. Review the detected authentication settings. This server requires no credentials. Finish adding the connector.
+4. In a new chat, open **+ → Connectors** and enable **Me, Myself and MCP**.
+
+See [Claude’s connector guide](https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities) for workspace permissions and tool access.
+
+#### Verify tool calls
+
+Try these prompts with the fictional example data. Watch the server terminal for `MCP tool invocation` and check the `tool` field to confirm which tool the host called. These messages appear at the default `info` log level.
+
+| Prompt | Expected result |
+| --- | --- |
+| Use `get_profile` to tell me the candidate’s name. | Alex Morgan |
+| Use `search_experience` to find jobs related to “field mapping”. | Matching work experience |
+| List the case studies, then use the field mapping case study’s ID to summarize its outcome. | `get_case_studies` followed by `get_case_study` with ID `field-mapping-case` |
+
+If the host reports a 403, [check the Host and Origin headers](#troubleshoot-a-403-from-mcp). Stop the public tunnel when you finish testing.
+
+### Automated tests and MCP Inspector
+
+```sh
+npm test
+npm run test:load
+npm run inspect -- --cli http://localhost:3000/mcp --protocol-era modern --method tools/list --strict
+npm run inspect -- --cli http://localhost:3000/mcp --protocol-era legacy --method tools/call --tool-name search_experience --tool-arg query="field mapping"
+```
+
+The automated tests and load harness use fictional data and isolated fixtures. Start the local app with the fictional profile before running the Inspector commands above.
 
 ## Public data
 
@@ -125,17 +191,6 @@ Copy [.env.example](.env.example) to `.env` to customize the server. Environment
 The MCP Host allowlist uses hostnames from the configured origins and includes loopback names when the server binds to loopback. A proxy should preserve the public Host or use an allowed hostname. Public exports cache for five minutes. MCP responses use `Cache-Control: no-store`.
 
 Rate limits are shared by requests from the same IP or IPv6 subnet. AI-platform clients may share an egress IP, so tune limits using observed traffic. Rate-limited requests get HTTP 429 and concurrency rejections get HTTP 503. Both include `Retry-After`. In-memory counters apply separately to each process. The local load check exercises admission controls and reports latency, CPU and RSS changes for the combined client and server process. Measure capacity in the actual hosting environment.
-
-## Verify
-
-```sh
-npm test
-npm run test:load
-npm run inspect -- --cli http://localhost:3000/mcp --protocol-era modern --method tools/list --strict
-npm run inspect -- --cli http://localhost:3000/mcp --protocol-era legacy --method tools/call --tool-name search_experience --tool-arg query="field mapping"
-```
-
-The automated tests and load harness use fictional data and isolated fixtures. Start the local app with the fictional profile before running the Inspector commands above.
 
 ## Author
 
