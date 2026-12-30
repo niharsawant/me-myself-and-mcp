@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "lastUpdated": "2026-06-30",
+  "fictional": true,
+  "data": {
+    "name": "Alex Morgan",
+    "headline": "Senior Product Manager · B2B SaaS Platforms",
+    "city": "Toronto",
+    "country": "Canada",
+    "countryCode": "CA",
+    "shortBio": "Alex builds enterprise integrations, analytics products and AI-assisted workflows for B2B SaaS teams.",
+    "longBio": "Alex started in customer analytics at Cedarline Metrics, where they launched a self-service reporting workspace. At Northstar Cloud, Alex led the enterprise integrations roadmap and introduced an AI-assisted field mapping workflow with human review. Their work spans customer discovery, commercial planning and measuring adoption after launch.",
+    "resume": {
+      "url": "https://alex.example.com/resume.pdf",
+      "format": "PDF",
+      "updated": "2026-06-30"
+    },
+    "contact": {
+      "email": "alex@candidate.example",
+      "contactUrl": "https://alex.example.com/contact"
+    }
+  }
+}

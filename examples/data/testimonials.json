@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "lastUpdated": "2026-06-30",
+  "fictional": true,
+  "data": [
+    {
+      "id": "northstar-engineering",
+      "author": "Jamie Rowan",
+      "relationship": "Engineering lead at Northstar Cloud",
+      "quote": "Alex kept the pilot anchored in admin setup time and made sure reviewers could inspect every suggested mapping.",
+      "companyId": "northstar",
+      "url": "https://alex.example.com/recommendations/northstar"
+    }
+  ]
+}

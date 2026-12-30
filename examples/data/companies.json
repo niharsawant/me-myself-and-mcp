@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "lastUpdated": "2026-06-30",
+  "fictional": true,
+  "data": [
+    {
+      "id": "northstar",
+      "name": "Northstar Cloud",
+      "website": "https://northstar.example",
+      "description": "Integration platform for enterprise CRM and support teams.",
+      "domain": "Enterprise integrations"
+    },
+    {
+      "id": "cedarline",
+      "name": "Cedarline Metrics",
+      "website": "https://cedarline.example",
+      "description": "Analytics workspace for subscription customer success teams.",
+      "domain": "Customer analytics"
+    }
+  ]
+}

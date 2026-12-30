@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "lastUpdated": "2026-06-30",
+  "fictional": true,
+  "data": [
+    {
+      "id": "northstar-role",
+      "companyId": "northstar",
+      "role": "Senior Product Manager",
+      "department": "Platform and Integrations",
+      "startDate": "2022-04",
+      "endDate": "2026-06",
+      "employmentType": "Full-time",
+      "location": "Toronto, Canada",
+      "summary": "Led CRM integration strategy and launched AI-assisted field mapping.",
+      "responsibilities": [
+        "Owned roadmap and commercial packaging for CRM connectors.",
+        "Ran customer discovery and built human review into AI field suggestions.",
+        "Partnered with support teams on setup telemetry and onboarding."
+      ],
+      "projectIds": [
+        "field-mapping"
+      ],
+      "achievementIds": [
+        "field-mapping-outcomes"
+      ],
+      "caseStudyIds": [
+        "field-mapping-case"
+      ],
+      "skillIds": [
+        "product-strategy",
+        "enterprise-integrations",
+        "applied-ai"
+      ]
+    },
+    {
+      "id": "cedarline-role",
+      "companyId": "cedarline",
+      "role": "Product Manager",
+      "department": "Analytics",
+      "startDate": "2018-08",
+      "endDate": "2022-03",
+      "employmentType": "Full-time",
+      "location": "Toronto, Canada",
+      "summary": "Owned self-service retention analytics and reporting adoption.",
+      "responsibilities": [
+        "Interviewed customer success leads about renewal reporting.",
+        "Defined cohort metrics with the data engineering team.",
+        "Worked with onboarding teams to validate new dashboard workflows."
+      ],
+      "projectIds": [
+        "retention-workspace"
+      ],
+      "achievementIds": [
+        "retention-workspace-outcomes"
+      ],
+      "caseStudyIds": [
+        "retention-workspace-case"
+      ],
+      "skillIds": [
+        "product-strategy",
+        "analytics",
+        "customer-discovery"
+      ]
+    }
+  ]
+}

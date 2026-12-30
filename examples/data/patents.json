@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "lastUpdated": "2026-06-30",
+  "fictional": true,
+  "data": [
+    {
+      "id": "mapping-review-publication",
+      "title": "Approval workflow for suggested field mappings",
+      "jurisdiction": "Canada",
+      "publicationNumber": "EXAMPLE-CA-MAPPING-2025",
+      "status": "Published application",
+      "published": "2025-08-21",
+      "summary": "Describes a review workflow that records edits to proposed field mappings before activation.",
+      "url": "https://patents.example/publications/mapping-review"
+    }
+  ]
+}
